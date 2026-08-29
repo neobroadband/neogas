@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neo Energy — Gas Plans & LPG Cylinder Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="templatemo-621-luminary-style.css">
+<link rel="icon" type="image/png" href="images/psd 1.png">
+<style>
+  /* ═══ Top Navigation Link & Portal Styling ═══ */
+  .nav-links > li > a {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.18em !important;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8) !important;
+    text-transform: uppercase;
+  }
+
+  .nav-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .nav-utility {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-utility a {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    transition: color 0.4s ease;
+  }
+
+  .nav-utility a:hover,
+  .nav-links > li > a:hover {
+    color: #2b6cf6 !important;
+  }
+
+  .nav-right .nav-links {
+    justify-content: flex-end;
+    gap: 28px;
+  }
+
+  .hero-badge span {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.15em !important;
+  }
+  
+  .hero-sub {
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem) !important;
+    font-weight: 400 !important;
+    color: #ffffff !important;
+    max-width: 680px !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    margin-bottom: 28px;
+  }
+
+  /* ═══ Postcode & Address Gas Checker ═══ */
+  .hero-search-wrapper {
+    width: 100%;
+    max-width: 680px;
+    margin: 10px auto 20px;
+    position: relative;
+    z-index: 50;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  }
+
+  .hero-search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(22, 26, 32, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 100px;
+    padding: 6px 8px 6px 22px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+
+  .hero-search-box:focus-within {
+    border-color: #2b6cf6;
+    background: rgba(22, 26, 32, 0.92);
+    box-shadow: 0 20px 50px rgba(43, 108, 246, 0.25);
+  }
+
+  .hero-search-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
+    opacity: 0.7;
+    fill: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .hero-search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+  }
+
+  .hero-search-input::placeholder {
+    color: rgba(229, 231, 235, 0.65);
+    font-size: 0.9rem;
+    font-weight: 300;
+  }
+
+  .hero-search-btn {
+    background: linear-gradient(135deg, #2b6cf6, #1c52c7);
+    color: #ffffff;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 28px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero-search-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(43, 108, 246, 0.45);
+  }
+
+  .hero-search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: rgba(15, 17, 21, 0.98);
+    border: 1px solid rgba(156, 163, 175, 0.25);
+    border-radius: 18px;
+    padding: 18px 22px;
+    backdrop-filter: blur(30px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    display: none;
+    text-align: left;
+    z-index: 110;
+  }
+
+  .hero-search-results.active { display: block; }
+
+  .search-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(156, 163, 175, 0.12);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .search-result-location { font-size: 0.95rem; font-weight: 600; color: #ffffff; }
+
+  .search-tech-badge {
+    font-size: 9px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(43, 108, 246, 0.2);
+    color: #60a5fa;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    text-transform: uppercase;
+  }
+
+  .search-tech-badge.unavailable {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+
+  .search-result-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .search-speed-text { font-size: 0.86rem; color: var(--slate-light, #9ca3af); line-height: 1.5; }
+  .search-speed-text strong { color: #ffffff; }
+
+  .search-action-link {
+    font-size: 10px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #2b6cf6;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 100px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+
+  /* Full-page background spotlight grid */
+  .page-grid-overlay {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none;
+    --mx: 50vw; --my: 50vh;
+    background-image:
+      linear-gradient(to right, rgba(156, 163, 175, 0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(156, 163, 175, 0.18) 1px, transparent 1px);
+    background-size: 100px 100px; background-position: center center;
+    -webkit-mask-image: radial-gradient(circle 380px at var(--mx) var(--my), rgba(0,0,0,1) 0%, transparent 75%), linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 100%);
+    mask-image: radial-gradient(circle 380px at var(--mx) var(--my), rgba(0,0,0,1) 0%, transparent 75%), linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+
+  .nav-brand { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo { max-height: 100px; width: auto; object-fit: contain; }
+
+  /* ═══ Plan Categories ═══ */
+  .plan-category { display: none; }
+  .plan-category.active-category { display: block; animation: fadeInCat 0.5s ease; }
+
+  @keyframes fadeInCat {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .category-title { font-size: 2rem; font-weight: 300; letter-spacing: -0.02em; color: var(--ivory, #ffffff); margin-bottom: 8px; }
+  .category-desc { font-size: 1rem; font-weight: 300; color: var(--slate-light, #9a9fa8); margin-bottom: 30px; }
+
+  .pricing-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .gas-badge {
+    background: rgba(43, 108, 246, 0.15);
+    border: 1px solid rgba(43, 108, 246, 0.4);
+    color: #60a5fa;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ═══ Quick Order Modal ═══ */
+  .cf-overlay {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    background: rgba(20, 20, 25, 0.6); backdrop-filter: blur(4px); z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease; padding: 20px;
+  }
+  .cf-overlay.cf-open { opacity: 1; visibility: visible; }
+  .cf-modal {
+    background: #ffffff; color: #1f2430; width: 100%; max-width: 460px;
+    border-radius: 16px; padding: 36px 32px 28px; position: relative;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35); transform: translateY(16px) scale(0.98);
+    transition: transform 0.35s ease; max-height: 90vh; overflow-y: auto; font-family: 'Montserrat', sans-serif;
+  }
+  .cf-overlay.cf-open .cf-modal { transform: translateY(0) scale(1); }
+  .cf-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 22px; color: #9a9fa8; cursor: pointer; }
+  .cf-title { font-size: 1.5rem; font-weight: 600; margin: 0 0 4px; color: #1f2430; }
+  .cf-subtitle { font-size: 0.88rem; color: #767c88; margin: 0 0 22px; font-weight: 300; }
+  .cf-field { margin-bottom: 14px; }
+  .cf-field label { display: block; font-size: 0.8rem; font-weight: 500; color: #454b57; margin-bottom: 6px; }
+  .cf-field input, .cf-field select, .cf-field textarea {
+    width: 100%; box-sizing: border-box; border: 1px solid #e0e2e7; border-radius: 8px;
+    padding: 11px 13px; font-size: 0.92rem; font-family: 'Montserrat', sans-serif;
+    color: #1f2430; background: #fafafb;
+  }
+  .cf-submit {
+    width: 100%; background: #1f2430; color: #fff; border: none; border-radius: 8px;
+    padding: 13px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 8px;
+  }
+  .cf-submit:hover { background: #2b6cf6; }
+
+  @media (max-width: 768px) {
+    .hero-search-box { flex-direction: column; border-radius: 20px; padding: 14px; gap: 10px; }
+    .hero-search-input { width: 100%; text-align: center; }
+    .hero-search-btn { width: 100%; }
+    .hero-search-icon { display: none; }
+    .search-result-details { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Bottle Refill / Quote Modal -->
+<div class="cf-overlay" id="gasOrderModal">
+  <div class="cf-modal">
+    <button class="cf-close" id="modalClose">&times;</button>
+    <h3 class="cf-title">Order Gas / Cylinder Refill</h3>
+    <p class="cf-subtitle">Schedule an express cylinder delivery or transfer your mains gas connection.</p>
+    <form id="gasModalForm" onsubmit="handleModalSubmit(event)">
+      <div class="cf-field">
+        <label for="gasTypeSelect">Service Required</label>
+        <select id="gasTypeSelect" required>
+          <option value="lpg-45kg-twin">45kg LPG Gas Bottles (Twin Pack)</option>
+          <option value="lpg-45kg-single">45kg LPG Gas Bottle (Single Exchange)</option>
+          <option value="mains-residential">Residential Mains Natural Gas Connection</option>
+          <option value="commercial-bulk">Commercial & Hospitality Bulk Gas</option>
+        </select>
+      </div>
+      <div class="cf-field">
+        <label for="mFullName">Full Name</label>
+        <input type="text" id="mFullName" required placeholder="Jane Doe">
+      </div>
+      <div class="cf-field">
+        <label for="mPhone">Contact Number</label>
+        <input type="tel" id="mPhone" required placeholder="+61 400 000 000">
+      </div>
+      <div class="cf-field">
+        <label for="mAddress">Delivery Address / MIRN Number</label>
+        <input type="text" id="mAddress" required placeholder="Street address, suburb, state, postcode">
+      </div>
+      <div class="cf-field">
+        <label for="mNotes">Access Notes (e.g. Gate Code, Side Passage)</label>
+        <textarea id="mNotes" rows="2" placeholder="Cylinder located on left side of garage..."></textarea>
+      </div>
+      <button type="submit" class="cf-submit" id="modalSubmitBtn">Proceed to Checkout</button>
+    </form>
+  </div>
+</div>
+
+<svg class="grain" width="100%" height="100%">
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="5" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="100%" height="100%" filter="url(#n)"/>
+</svg>
+<div class="atmosphere"></div>
+<div class="page-grid-overlay" id="pageGrid"></div>
+
+<!-- Nav -->
+<nav class="top-nav" id="topNav">
+  <a href="index.html" class="nav-brand">
+    <img src="images/psd 1.png" alt="Neo Broadband & Energy" class="nav-logo">
+  </a>
+  <div class="nav-right">
+    <ul class="nav-utility">
+      <li><a href="admin-portal.html">Admin Login</a></li>
+      <li><a href="customer-portal.html">Customer Login</a></li>
+    </ul>
+    
+    <ul class="nav-links">
+    
+      <li class="dropdown">
+        <a href="#gas-plans" aria-haspopup="true" style="color: #60a5fa !important;">Gas & LPG &#9662;</a>
+        <ul class="dropdown-content">
+          <li><a href="#gas-plans" onclick="switchGasCategory('residential-gas')">Residential Mains Gas</a></li>
+          <li><a href="#gas-plans" onclick="switchGasCategory('lpg-bottles')">45kg LPG Cylinders</a></li>
+          <li><a href="#gas-plans" onclick="switchGasCategory('commercial-gas')">Commercial & Hospitality</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span class="toggle-bar"></span><span class="toggle-bar"></span>
+  </button>
+</nav>
+
+<main class="main">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">
+      <div class="hero-badge-dot" style="background:#60a5fa; box-shadow:0 0 10px #60a5fa;"></div>
+      <span>Australian Gas & LPG Supply</span>
+    </div>
+    <h1 style="font-size: clamp(2.6rem, 4.8vw, 4.2rem); font-weight: 300; letter-spacing: -0.05em; color: #fff; margin-top: 15px;">
+      Reliable Gas Energy.<br><em>Mains Connection & Cylinder Delivery.</em>
+    </h1>
+    <p class="hero-sub">
+      Power your cooking, hydronic heating, hot water, and commercial kitchen setups with flexible tariffs and automatic LPG cylinder replacement across Australia.
+    </p>
+
+    <!-- Gas Availability & Delivery Checker -->
+    <div class="hero-search-wrapper" id="heroSearchWrapper">
+      <form class="hero-search-box" id="gasSearchForm" onsubmit="handleGasSearch(event)">
+        <svg class="hero-search-icon" viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <input 
+          type="text" 
+          id="gasLocationInput" 
+          class="hero-search-input" 
+          placeholder="Enter your Suburb, State or Postcode (e.g. Melbourne VIC 3000)..." 
+          autocomplete="off" 
+          required
+        >
+        <button type="submit" class="hero-search-btn">Check Gas Rates</button>
+      </form>
+
+      <!-- Instant Gas Coverage Result Card -->
+      <div class="hero-search-results" id="gasResultsBox">
+        <div class="search-result-header">
+          <div class="search-result-location" id="gasLocationLabel">Melbourne VIC 3000</div>
+          <span class="search-tech-badge" id="gasTechBadge">Mains Gas & Next-Day LPG Ready</span>
+        </div>
+        <div class="search-result-details">
+          <div class="search-speed-text" id="gasRateDetails">
+            Available: <strong>Natural Gas Mains & Express 45kg LPG Delivery</strong> &bull; Recommended: <strong>Home Chef Natural Gas Flex</strong>
+          </div>
+          <a href="#gas-plans" id="gasPlanLink" class="search-action-link" onclick="switchGasCategory('residential-gas')">View Gas Plans</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="silk-divider reveal"></div>
+
+  <!-- ═══ MASTER GAS PRODUCTS SECTION ═══ -->
+  <section class="section section-center" id="gas-plans">
+    <p class="section-tag reveal">Clean & Dependable Fuel</p>
+    <h2 class="section-title reveal reveal-d1">Select the right <strong>gas solution</strong></h2>
+    <p class="section-body reveal reveal-d2">Transparent rates with zero lock-in contracts, carbon-neutral offsets, and emergency tank replacements.</p>
+
+    <!-- Category Nav Bar -->
+    <div style="display:flex; justify-content:center; gap:12px; margin: 30px auto 40px; flex-wrap:wrap;">
+      <button class="btn-secondary" onclick="switchGasCategory('residential-gas')" id="btn-cat-res" style="border-radius:100px; padding:10px 22px; font-size:11px;">Mains Natural Gas</button>
+      <button class="btn-secondary" onclick="switchGasCategory('lpg-bottles')" id="btn-cat-lpg" style="border-radius:100px; padding:10px 22px; font-size:11px;">45kg LPG Cylinders</button>
+      <button class="btn-secondary" onclick="switchGasCategory('commercial-gas')" id="btn-cat-com" style="border-radius:100px; padding:10px 22px; font-size:11px;">Commercial & Hospitality</button>
+    </div>
+
+    <!-- ── 1. RESIDENTIAL NATURAL GAS ── -->
+    <div class="plan-category active-category reveal" id="residential-gas">
+      <h3 class="category-title">Residential Mains Natural Gas</h3>
+      <p class="category-desc">Reliable pipeline delivery connected directly to your home's gas meter.</p>
+      
+      <div class="pricing-grid-3">
+        <!-- Gas Plan 1 -->
+        <div class="pricing-card" id="plan-gas-saver">
+          <div class="gas-badge">Light Demand</div>
+          <div class="pricing-tier">Gas Saver Basic</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$68</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ month avg.</span>
+          </div>
+          <p class="pricing-desc">2.88c / MJ (First 100 MJ/day) + 72c/day Supply</p>
+          <ul class="pricing-features">
+            <li>Designed for gas stovetops & small apartments</li>
+            <li>No lock-in contracts or exit fees</li>
+            <li>Monthly digital e-billing & MIRN auto-link</li>
+            <li>Carbon neutral green gas addon available</li>
+          </ul>
+          <button onclick="handleGasOrder('gas-saver-basic')" class="btn-secondary" style="width:100%; border-radius:100px; cursor:pointer;">Order / Switch Now</button>
+        </div>
+
+        <!-- Gas Plan 2 -->
+        <div class="pricing-card" id="plan-gas-flex" style="border-color: rgba(43, 108, 246, 0.4);">
+          <div class="pricing-badge">Popular</div>
+          <div class="gas-badge" style="background:rgba(43,108,246,0.25);">Heating & Cooking</div>
+          <div class="pricing-tier">Home Chef Flex</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$115</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ month avg.</span>
+          </div>
+          <p class="pricing-desc">2.42c / MJ (First 250 MJ/day) + 68c/day Supply</p>
+          <ul class="pricing-features">
+            <li>Ideal for family homes with gas hot water & cooking</li>
+            <li>High winter usage discount rates</li>
+            <li>Guaranteed continuous pipeline supply</li>
+            <li>Complimentary safety check on meter connection</li>
+          </ul>
+          <button onclick="handleGasOrder('home-chef-flex')" class="btn-primary" style="width:100%; border:none; border-radius:100px; cursor:pointer;">Order / Switch Now</button>
+        </div>
+
+        <!-- Gas Plan 3 -->
+        <div class="pricing-card" id="plan-gas-max">
+          <div class="gas-badge">High Demand</div>
+          <div class="pricing-tier">Full Comfort Warmth</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$165</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ month avg.</span>
+          </div>
+          <p class="pricing-desc">2.15c / MJ (High Volume) + 64c/day Supply</p>
+          <ul class="pricing-features">
+            <li>Tailored for whole-home central gas ducted heating</li>
+            <li>Swimming pool or spa gas heating compatibility</li>
+            <li>Tiered discount during peak winter months</li>
+            <li>Priority 24/7 emergency dispatch</li>
+          </ul>
+          <button onclick="handleGasOrder('full-comfort-warmth')" class="btn-secondary" style="width:100%; border-radius:100px; cursor:pointer;">Order / Switch Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. LPG BOTTLE DELIVERY ── -->
+    <div class="plan-category" id="lpg-bottles">
+      <h3 class="category-title">45kg Home LPG Bottle Exchange</h3>
+      <p class="category-desc">Doorstep cylinder swaps for homes without connection to the gas mains network.</p>
+      
+      <div class="pricing-grid-3">
+        <!-- LPG 1 -->
+        <div class="pricing-card" id="plan-lpg-single">
+          <div class="gas-badge">Single Swap</div>
+          <div class="pricing-tier">1x 45kg LPG Cylinder</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$135</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ cylinder refill</span>
+          </div>
+          <p class="pricing-desc">Delivered, hooked up, and tested by technicians.</p>
+          <ul class="pricing-features">
+            <li>Standard delivery within 2 business days</li>
+            <li>Leak inspection & regulator connection included</li>
+            <li>Annual cylinder rental: A$45 / yr</li>
+            <li>No lock-in order commitment</li>
+          </ul>
+          <button onclick="handleGasOrder('lpg-45kg-single')" class="btn-secondary" style="width:100%; border-radius:100px; cursor:pointer;">Order Cylinder</button>
+        </div>
+
+        <!-- LPG 2 -->
+        <div class="pricing-card" id="plan-lpg-twin" style="border-color: rgba(43, 108, 246, 0.4);">
+          <div class="pricing-badge">Recommended</div>
+          <div class="gas-badge" style="background:rgba(43,108,246,0.25);">Twin Set Deal</div>
+          <div class="pricing-tier">2x 45kg LPG Twin Pack</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$249</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ twin refill</span>
+          </div>
+          <p class="pricing-desc">Save A$21 on twin delivery for continuous uninterrupted fuel.</p>
+          <ul class="pricing-features">
+            <li>Free auto-switchover regulator review</li>
+            <li>Next-day express delivery in metro areas</li>
+            <li>Reduced annual cylinder rental: A$70 / yr total</li>
+            <li>Smart SMS refill reminders</li>
+          </ul>
+          <button onclick="handleGasOrder('lpg-45kg-twin')" class="btn-primary" style="width:100%; border:none; border-radius:100px; cursor:pointer;">Order Twin Pack</button>
+        </div>
+
+        <!-- LPG 3 -->
+        <div class="pricing-card" id="plan-lpg-auto">
+          <div class="gas-badge">Automated Plan</div>
+          <div class="pricing-tier">Smart LPG Auto-Refill</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$119</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ cylinder on schedule</span>
+          </div>
+          <p class="pricing-desc">Continuous telemetry monitoring with automated replenishment.</p>
+          <ul class="pricing-features">
+            <li>Smart wireless bottle scale sensor installed</li>
+            <li>Automatic truck dispatch before your bottle runs out</li>
+            <li>Zero cylinder annual rental charges</li>
+            <li>Priority emergency replacement window</li>
+          </ul>
+          <button onclick="handleGasOrder('lpg-smart-refill')" class="btn-secondary" style="width:100%; border-radius:100px; cursor:pointer;">Setup Auto-Refill</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 3. COMMERCIAL & HOSPITALITY ── -->
+    <div class="plan-category" id="commercial-gas">
+      <h3 class="category-title">Commercial & Hospitality Gas Supply</h3>
+      <p class="category-desc">High-capacity supply for restaurants, bakeries, laundries, hotels, and industrial sites.</p>
+      
+      <div class="pricing-grid-3">
+        <!-- Com 1 -->
+        <div class="pricing-card">
+          <div class="gas-badge">Hospitality & Wok Kitchens</div>
+          <div class="pricing-tier">Restaurant Gourmet Pro</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$280</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ month base</span>
+          </div>
+          <p class="pricing-desc">Commercial natural gas tariff with high-BTU peak flow.</p>
+          <ul class="pricing-features">
+            <li>Volume tier pricing down to 1.85c / MJ</li>
+            <li>Dedicated commercial account manager</li>
+            <li>Quarterly regulator and compliance checks</li>
+            <li>Consolidated multi-location billing</li>
+          </ul>
+          <button onclick="handleGasOrder('com-restaurant-pro')" class="btn-secondary" style="width:100%; border-radius:100px; cursor:pointer;">Order Commercial</button>
+        </div>
+
+        <!-- Com 2 -->
+        <div class="pricing-card">
+          <div class="gas-badge">Bulk 210kg Cylinders</div>
+          <div class="pricing-tier">Commercial LPG Bank</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">A$490</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ 210kg cylinder</span>
+          </div>
+          <p class="pricing-desc">High-volume manifold setups for industrial heating & cooking.</p>
+          <ul class="pricing-features">
+            <li>Manifold bank connection (2 to 8 cylinder arrays)</li>
+            <li>Scheduled weekly / fortnightly runs</li>
+            <li>Complete Australian Standards AS/NZS 5601 compliance</li>
+            <li>2-hour emergency commercial breakdown SLA</li>
+          </ul>
+          <button onclick="handleGasOrder('com-lpg-bank')" class="btn-secondary" style="width:100%; border-radius:100px; cursor:pointer;">Order LPG Bank</button>
+        </div>
+
+        <!-- Com 3 -->
+        <div class="pricing-card">
+          <div class="gas-badge">Custom Engineering</div>
+          <div class="pricing-tier">Bulk Tank & On-Site Storage</div>
+          <div style="margin: 20px 0;">
+            <span style="font-size: 2.2rem; color: #fff; font-weight: 300;">Custom</span>
+            <span style="color: #9a9fa8; font-size: 0.85rem;">/ wholesale quote</span>
+          </div>
+          <p class="pricing-desc">Bulk stationary LPG vessels ranging from 0.5 to 50 tonnes.</p>
+          <ul class="pricing-features">
+            <li>On-site tanker bulk filling direct to tank</li>
+            <li>Full turnkey engineering, piping & tank installation</li>
+            <li>Wholesale index-linked LPG pricing</li>
+            <li>Digital telemetry remote gauge monitoring</li>
+          </ul>
+          <button onclick="openModalWithService('commercial-bulk')" class="btn-secondary" style="width:100%; border-radius:100px; cursor:pointer;">Request Quote</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="silk-divider reveal"></div>
+
+  <!-- ═══ FOOTER CTA ═══ -->
+  <section class="footer-cta" id="cta">
+    <p class="section-tag reveal">Fast Delivery & Switch</p>
+    <h2 class="section-title reveal reveal-d1">Ready to upgrade your home or business<br><strong>to reliable gas energy?</strong></h2>
+    <div class="footer-ctas reveal reveal-d3">
+      <button class="btn-primary" onclick="openModalWithService('lpg-45kg-twin')">Order Gas Cylinders Today</button>
+    </div>
+
+    <div class="footer-bar reveal reveal-d4" style="margin-top: 80px;">
+      <div class="footer-brand">Neo Energy & Gas &mdash; Australia</div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Gas Safety Standards</a>
+        <a href="#">Service Terms</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="templatemo-621-luminary-script.js"></script>
+<script>
+  // ─── Plan Category Tab Switching ───
+  function switchGasCategory(category) {
+    const res = document.getElementById('residential-gas');
+    const lpg = document.getElementById('lpg-bottles');
+    const com = document.getElementById('commercial-gas');
+    
+    if (!res || !lpg || !com) return;
+
+    res.classList.remove('active-category');
+    lpg.classList.remove('active-category');
+    com.classList.remove('active-category');
+
+    document.querySelectorAll('[id^="btn-cat-"]').forEach(b => {
+      b.classList.remove('btn-primary');
+      b.classList.add('btn-secondary');
+    });
+
+    if (category === 'lpg-bottles') {
+      lpg.classList.add('active-category');
+      document.getElementById('btn-cat-lpg').classList.replace('btn-secondary', 'btn-primary');
+    } else if (category === 'commercial-gas') {
+      com.classList.add('active-category');
+      document.getElementById('btn-cat-com').classList.replace('btn-secondary', 'btn-primary');
+    } else {
+      res.classList.add('active-category');
+      document.getElementById('btn-cat-res').classList.replace('btn-secondary', 'btn-primary');
+    }
+
+    const plansSection = document.getElementById('gas-plans');
+    if (plansSection) plansSection.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ─── Direct Checkout Redirection ───
+  function handleGasOrder(planCode) {
+    sessionStorage.setItem('pending_gas_plan', planCode);
+    window.location.href = `gas-payment.html?plan=${planCode}`;
+  }
+
+  // ─── Modal Handling ───
+  const modal = document.getElementById('gasOrderModal');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModalWithService(serviceVal) {
+    if (serviceVal) document.getElementById('gasTypeSelect').value = serviceVal;
+    modal.classList.add('cf-open');
+  }
+
+  modalClose.addEventListener('click', () => modal.classList.remove('cf-open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('cf-open'); });
+
+  function handleModalSubmit(e) {
+    e.preventDefault();
+    const service = document.getElementById('gasTypeSelect').value;
+    const name = document.getElementById('mFullName').value;
+    const phone = document.getElementById('mPhone').value;
+    const address = document.getElementById('mAddress').value;
+
+    sessionStorage.setItem('pending_gas_plan', service);
+    sessionStorage.setItem('gas_cust_name', name);
+    sessionStorage.setItem('gas_cust_phone', phone);
+    sessionStorage.setItem('gas_cust_address', address);
+
+    window.location.href = `gas-payment.html?plan=${service}`;
+  }
+
+  // ─── Postcode / Region Checker Logic ───
+  function handleGasSearch(e) {
+    e.preventDefault();
+    const input = document.getElementById('gasLocationInput').value.trim();
+    const resultsBox = document.getElementById('gasResultsBox');
+    const label = document.getElementById('gasLocationLabel');
+    const badge = document.getElementById('gasTechBadge');
+    const details = document.getElementById('gasRateDetails');
+    const link = document.getElementById('gasPlanLink');
+
+    if (!input) return;
+    label.textContent = input.toUpperCase();
+
+    // Check basic Australian context
+    const isRegional = /regional|nt|tas|rural|bush|wa|remote/i.test(input);
+    
+    badge.className = 'search-tech-badge';
+    link.style.display = 'inline-block';
+
+    if (isRegional) {
+      badge.textContent = '45kg LPG Cylinder Express Area';
+      details.innerHTML = 'Mains pipeline not present &bull; Recommended: <strong>2x 45kg LPG Twin Pack Delivery</strong>';
+      link.onclick = () => switchGasCategory('lpg-bottles');
+    } else {
+      badge.textContent = 'Mains Natural Gas & Next-Day LPG Ready';
+      details.innerHTML = 'Available: <strong>Natural Gas Mains & Express 45kg LPG Delivery</strong> &bull; Recommended: <strong>Home Chef Natural Gas Flex</strong>';
+      link.onclick = () => switchGasCategory('residential-gas');
+    }
+
+    resultsBox.classList.add('active');
+  }
+
+  // Full-page mouse movement tracker for background spotlight
+  (function() {
+    const pageGrid = document.getElementById('pageGrid');
+    if (!pageGrid) return;
+    let targetX = window.innerWidth / 2, targetY = window.innerHeight / 2, currentX = targetX, currentY = targetY;
+    window.addEventListener('mousemove', (e) => { targetX = e.clientX; targetY = e.clientY; });
+    function renderGridLight() {
+      currentX += (targetX - currentX) * 0.08; currentY += (targetY - currentY) * 0.08;
+      pageGrid.style.setProperty('--mx', `${currentX}px`); pageGrid.style.setProperty('--my', `${currentY}px`);
+      requestAnimationFrame(renderGridLight);
+    }
+    renderGridLight();
+  })();
+</script>
+</body>
+</html>

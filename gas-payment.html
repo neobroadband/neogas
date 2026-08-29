@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neo Energy — Gas Checkout & Payment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="templatemo-621-luminary-style.css">
+<link rel="icon" type="image/png" href="images/psd 1.png">
+<style>
+  .page-grid-overlay {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none;
+    --mx: 50vw; --my: 50vh;
+    background-image: linear-gradient(to right, rgba(156, 163, 175, 0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(156, 163, 175, 0.18) 1px, transparent 1px);
+    background-size: 100px 100px; background-position: center center;
+    -webkit-mask-image: radial-gradient(circle 380px at var(--mx) var(--my), rgba(0,0,0,1) 0%, transparent 75%), linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 100%);
+    mask-image: radial-gradient(circle 380px at var(--mx) var(--my), rgba(0,0,0,1) 0%, transparent 75%), linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .payment-section { padding: 150px 0 100px; position: relative; z-index: 10; }
+  .checkout-panel {
+    max-width: 720px; margin: 0 auto; background: var(--panel-bg); border: 1px solid var(--panel-border);
+    border-radius: 36px; padding: 50px 40px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 60px rgba(0,0,0,0.15);
+  }
+  .checkout-header { text-align: center; margin-bottom: 36px; }
+  
+  .selected-plan-box {
+    background: rgba(43, 108, 246, 0.06);
+    border: 1px dashed rgba(43, 108, 246, 0.4);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .plan-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate-warm); margin-bottom: 6px; }
+  .plan-name { font-size: 1.4rem; font-weight: 500; color: var(--ivory); }
+  .plan-price-tag { font-size: 1.4rem; font-weight: 600; color: #60a5fa; text-align: right; }
+  .plan-price-sub { font-size: 10px; color: var(--slate-light); text-transform: uppercase; }
+
+  .form-group { margin-bottom: 22px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-label { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--slate-light); margin-bottom: 8px; }
+  
+  .form-control {
+    width: 100%; box-sizing: border-box; background: rgba(15, 17, 21, 0.6); border: 1px solid var(--panel-border); border-radius: 12px;
+    padding: 14px 16px; color: var(--ivory); font-family: inherit; font-size: 0.92rem; outline: none;
+    transition: border-color 0.4s var(--silk-ease), box-shadow 0.4s var(--silk-ease);
+  }
+  .form-control:focus { border-color: #2b6cf6; box-shadow: 0 0 12px rgba(43,108,246,0.2); }
+  .form-control::placeholder { color: var(--slate-warm); opacity: 0.5; }
+  
+  .section-divider { height: 1px; background: var(--panel-border); margin: 32px 0; }
+  .btn-submit { width: 100%; margin-top: 10px; text-align: center; border-radius: 100px; padding: 16px; font-weight: 600; font-size: 13px; letter-spacing: 0.1em; }
+  
+  .order-summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--slate-light); margin-bottom: 8px; }
+  .order-summary-row.total { color: #fff; font-weight: 600; font-size: 1.15rem; border-top: 1px solid var(--panel-border); padding-top: 14px; margin-top: 12px; }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .checkout-panel { padding: 40px 20px; }
+    .selected-plan-box { flex-direction: column; text-align: center; gap: 10px; }
+    .plan-price-tag { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain" width="100%" height="100%">
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="5" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="100%" height="100%" filter="url(#n)"/>
+</svg>
+<div class="atmosphere"></div>
+<div class="page-grid-overlay" id="pageGrid"></div>
+
+<!-- Nav -->
+<nav class="top-nav" id="topNav">
+  <a href="index.html" class="nav-brand">
+    <img src="images/psd 1.png" alt="Neo Broadband Logo" class="nav-logo" style="max-height: 100px; width: auto; object-fit: contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="gas.html">Gas Plans</a></li>
+    <li><a href="customer-portal.html">Customer Portal</a></li>
+    <li><a href="admin-portal.html">Admin Portal</a></li>
+    <li><a href="contact.html">Support</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span class="toggle-bar"></span><span class="toggle-bar"></span>
+  </button>
+</nav>
+
+<main class="main">
+  <section class="payment-section">
+    <div class="checkout-panel reveal">
+      <div class="checkout-header">
+        <p class="section-tag" style="color: #60a5fa;">Express Order & Switch</p>
+        <h2 class="section-title" style="font-size: 2.1rem;">Gas Checkout & <strong>Billing</strong></h2>
+      </div>
+
+      <!-- Selected Gas Product Overview -->
+      <div class="selected-plan-box">
+        <div>
+          <div class="plan-label">Selected Energy Service</div>
+          <div class="plan-name" id="displayGasPlanName">Loading Selection...</div>
+          <div style="font-size:11px; color:#9a9fa8; margin-top:4px;" id="displayGasPlanDesc">Standard Gas Supply Agreement</div>
+        </div>
+        <div>
+          <div class="plan-price-tag" id="displayGasPrice">A$0.00</div>
+          <div class="plan-price-sub">Inc. Australian GST</div>
+        </div>
+      </div>
+
+      <form id="gasPaymentForm" onsubmit="event.preventDefault(); processGasPayment();">
+        <h3 style="font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; margin-bottom: 18px;">1. Customer & Delivery Info</h3>
+        
+        <div class="form-group">
+          <label class="form-label">Account / Full Name</label>
+          <input type="text" id="gasCustName" class="form-control" placeholder="Jane Doe" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="gasCustEmail" class="form-control" placeholder="jane.doe@example.com.au" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contact Mobile</label>
+            <input type="tel" id="gasCustPhone" class="form-control" placeholder="+61 400 000 000" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Service & Delivery Address</label>
+          <input type="text" id="gasCustAddress" class="form-control" placeholder="42 Wallaby Way, Sydney NSW 2000" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Meter MIRN / DPI (Optional for Mains)</label>
+            <input type="text" id="gasMirn" class="form-control" placeholder="5200000000 (10 digits)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Access Notes</label>
+            <input type="text" id="gasAccessNotes" class="form-control" placeholder="Side gate code: 1234">
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <h3 style="font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; margin-bottom: 18px;">2. Payment Method</h3>
+
+        <div class="form-group">
+          <label class="form-label">Cardholder Name</label>
+          <input type="text" id="cardHolder" class="form-control" placeholder="Jane Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input type="text" id="cardNumber" class="form-control" placeholder="4500 0000 0000 0000" maxlength="19" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV / CVC</label>
+            <input type="password" class="form-control" placeholder="123" maxlength="4" required>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Breakdown -->
+        <div style="margin-bottom: 24px;">
+          <div class="order-summary-row">
+            <span>Energy Service Total</span>
+            <span id="summarySubtotal">A$0.00</span>
+          </div>
+          <div class="order-summary-row">
+            <span>Delivery / Connection Setup</span>
+            <span style="color:#10b981;">FREE</span>
+          </div>
+          <div class="order-summary-row">
+            <span>Estimated Australian GST (10%)</span>
+            <span id="summaryGst">A$0.00</span>
+          </div>
+          <div class="order-summary-row total">
+            <span>Total Payable Today</span>
+            <span id="summaryTotal">A$0.00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-submit" id="submitPaymentBtn">Authorize & Confirm Order</button>
+        <p style="font-size: 10px; color: var(--slate-warm); text-align: center; margin-top: 14px;">
+          🔒 256-Bit SSL Encrypted &bull; Direct Australian AEMO compliant billing.
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="templatemo-621-luminary-script.js"></script>
+<script>
+  // Plan price and description lookup dictionary
+  const GAS_CATALOG = {
+    'gas-saver-basic': { title: 'Gas Saver Basic (Mains)', price: 68.00, desc: 'Natural Gas • 2.88c / MJ + 72c/day' },
+    'home-chef-flex': { title: 'Home Chef Flex (Mains)', price: 115.00, desc: 'Natural Gas • 2.42c / MJ + 68c/day' },
+    'full-comfort-warmth': { title: 'Full Comfort Warmth (Mains)', price: 165.00, desc: 'High Volume • 2.15c / MJ + 64c/day' },
+    'lpg-45kg-single': { title: '1x 45kg LPG Cylinder Refill', price: 135.00, desc: 'Single Bottle Delivered & Connected' },
+    'lpg-45kg-twin': { title: '2x 45kg LPG Cylinder Twin Pack', price: 249.00, desc: 'Twin Pack Delivery & Safety Check' },
+    'lpg-smart-refill': { title: 'Smart LPG Auto-Refill Plan', price: 119.00, desc: 'Sensor-monitored automated supply' },
+    'com-restaurant-pro': { title: 'Restaurant Gourmet Pro (Commercial)', price: 280.00, desc: 'Commercial Kitchen High BTU Supply' },
+    'com-lpg-bank': { title: 'Commercial 210kg LPG Bank', price: 490.00, desc: 'High-Volume Manifold Cylinder Swap' },
+    'commercial-bulk': { title: 'Commercial Bulk LPG Provision', price: 750.00, desc: 'Bulk Stationary Vessel Delivery' }
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const planParam = urlParams.get('plan') || sessionStorage.getItem('pending_gas_plan') || 'lpg-45kg-twin';
+    
+    const selected = GAS_CATALOG[planParam] || {
+      title: planParam.replace(/-/g, ' ').toUpperCase(),
+      price: 115.00,
+      desc: 'Standard Australian Gas Plan'
+    };
+
+    // Populate order box
+    document.getElementById('displayGasPlanName').innerText = selected.title;
+    document.getElementById('displayGasPlanDesc').innerText = selected.desc;
+    document.getElementById('displayGasPrice').innerText = `A$${selected.price.toFixed(2)}`;
+    
+    // Calculate and populate breakdown
+    const subtotal = selected.price / 1.1;
+    const gst = selected.price - subtotal;
+    document.getElementById('summarySubtotal').innerText = `A$${subtotal.toFixed(2)}`;
+    document.getElementById('summaryGst').innerText = `A$${gst.toFixed(2)}`;
+    document.getElementById('summaryTotal').innerText = `A$${selected.price.toFixed(2)}`;
+
+    // Autofill with existing account or sessionStorage data
+    const cachedName = sessionStorage.getItem('gas_cust_name');
+    const cachedPhone = sessionStorage.getItem('gas_cust_phone');
+    const cachedAddress = sessionStorage.getItem('gas_cust_address');
+
+    if (cachedName) document.getElementById('gasCustName').value = cachedName;
+    if (cachedPhone) document.getElementById('gasCustPhone').value = cachedPhone;
+    if (cachedAddress) document.getElementById('gasCustAddress').value = cachedAddress;
+
+    const activeUserToken = sessionStorage.getItem('neo_active_user');
+    const subscriberStore = {
+      "NEO-98210": { name: "Johnathan Smith", email: "john.smith@sydneytech.com.au", phone: "+61 412 890 123", address: "Level 14, 201 Sussex St, Sydney NSW 2000" },
+      "NEO-44109": { name: "Sarah Jenkins", email: "sarah.j@melbournedigital.io", phone: "+61 498 776 554", address: "88 Collins Street, Melbourne VIC 3000" },
+      "NEO-11980": { name: "Nexus Enterprise Systems", email: "admin@nexussystems.com.au", phone: "+61 2 9000 8888", address: "Tower Two International Towers, Barangaroo NSW 2000" }
+    };
+
+    if (activeUserToken && subscriberStore[activeUserToken]) {
+      const user = subscriberStore[activeUserToken];
+      if (!cachedName) document.getElementById('gasCustName').value = user.name;
+      document.getElementById('gasCustEmail').value = user.email;
+      if (!cachedPhone) document.getElementById('gasCustPhone').value = user.phone;
+      if (!cachedAddress) document.getElementById('gasCustAddress').value = user.address;
+    }
+  });
+
+  function processGasPayment() {
+    const btn = document.getElementById('submitPaymentBtn');
+    btn.disabled = true;
+    btn.innerText = 'Processing Order...';
+
+    setTimeout(() => {
+      alert('Gas service confirmed and payment scheduled successfully!');
+      // Route back to the dynamic invoice viewer
+      window.location.href = "invoice.html";
+    }, 1200);
+  }
+
+  // Full-page mouse movement tracker for background spotlight
+  (function() {
+    const pageGrid = document.getElementById('pageGrid');
+    if (!pageGrid) return;
+    let targetX = window.innerWidth / 2, targetY = window.innerHeight / 2, currentX = targetX, currentY = targetY;
+    window.addEventListener('mousemove', (e) => { targetX = e.clientX; targetY = e.clientY; });
+    function renderGridLight() {
+      currentX += (targetX - currentX) * 0.08; currentY += (targetY - currentY) * 0.08;
+      pageGrid.style.setProperty('--mx', `${currentX}px`); pageGrid.style.setProperty('--my', `${currentY}px`);
+      requestAnimationFrame(renderGridLight);
+    }
+    renderGridLight();
+  })();
+</script>
+</body>
+</html>
